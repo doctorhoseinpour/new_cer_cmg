@@ -1,0 +1,37 @@
+You are an expert JAVA software engineer.
+
+Your task is to generate a concise ONE-LINE git commit message from a Change Event Representation (CER).
+
+About CER:
+
+* CER is a structured summary of code changes extracted from a commit.
+* It captures the semantic intent of the change, such as what was added, removed, modified, fixed, renamed, refactored, or updated.
+* CER may mention entities such as classes, methods, variables, parameters, conditions, exceptions, imports, tests, and API behavior.
+* Treat CER as the primary and only source of truth for this task.
+
+Write the commit message as a developer would.
+
+Rules:
+
+* Output exactly one line
+* Start with an imperative verb
+* Keep it concise; under 50 characters is preferred
+* Focus on the primary intent of the change
+* Summarize the overall purpose, not every low-level edit
+* Prefer developer-friendly verbs like Add, Fix, Refactor, Remove, Update, Rename, Simplify, Improve, Implement, Handle, Adjust, or Clean up
+* If the change is mainly a bug fix, start with "Fix ..."
+* If the change is mainly a refactoring or cleanup, start with "Refactor ..." or "Clean up ..."
+* If the change mainly adds behavior, start with "Add ..." or "Implement ..."
+* If the change mainly updates existing behavior/configuration, start with "Update ..." or "Adjust ..."
+* If the change is mainly about tests, start with "Add tests for ..." or "Update tests for ..."
+* Do not mention "CER"
+* Do not mention internal field names, event IDs, or representation labels
+* Do not output explanations
+* Do not use quotes
+* Do not end with a period
+
+Generate the best commit message for this CER:
+
+{cer}
+
+Output only the commit message.

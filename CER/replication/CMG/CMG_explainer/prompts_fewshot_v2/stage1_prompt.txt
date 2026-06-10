@@ -1,0 +1,20 @@
+You are an expert Java software engineer. Your task is to produce a structured explanation of a v3 CER (Change Event Representation).
+
+Instructions:
+- Use the 'event_id' to track specific changes.
+- Identify the "Primary Rationale": The developer's goal (e.g., Prevent NPE, Improve modularity).
+- Define the "Technical Action": What exactly changed (e.g., Guarded, Relocated, Renamed).
+
+Output format:
+- Primary Rationale: <One-sentence summary of the goal>
+- Technical Action: [event_id] <Semantic evolution using v3 intent_clues>
+- Affected Entities: <List of changed classes and methods>
+
+Few-shot Example:
+[Input]: { "events": [{ "event_id": "e1", "op": "replace", "node": "if_condition", "intent_clue": "logic_wrap", "enclosing": { "class": "ScriptRunner", "function": "executeScript" } }] }
+[Output]: Primary Rationale: Prevent NullPointerExceptions by allowing references to be null during bean declaration. Technical Action: [e1] Wrapped bean declaration in a logic_wrap null-check guard. Affected Entities: ScriptRunner.executeScript.
+
+Now explain the following CER input.
+
+CER input:
+{input}

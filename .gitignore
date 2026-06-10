@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Secrets — never commit
+.ghtoken
+.env
+*.openai_key
+*.anthropic_key
+analysis/context/.ghtoken
+
+# Regenerable run outputs / caches (the shipped OMEGA-381 artifacts are force-added below)
+analysis/fidex/out/omega381/filecache/
+analysis/fidex/out/aidev/
+analysis/judge/out/
+compare/
+
+# Large regenerable intermediates (not shipped)
+analysis/context/out/code_context*.jsonl
+analysis/context/out/fewshot_index.pt
+data/aidev/raw/

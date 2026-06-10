@@ -1,0 +1,53 @@
+[
+  {
+    "input": {
+      "cer": [
+        {
+          "change_type": "update",
+          "entity": "method",
+          "name": "validateRequest",
+          "summary": "Added null checks for required headers before parsing"
+        },
+        {
+          "change_type": "update",
+          "entity": "method",
+          "name": "parseHeaders",
+          "summary": "Return explicit error when mandatory headers are missing"
+        }
+      ]
+    },
+    "output": "Main change: Request validation now performs explicit null checks for mandatory headers before parsing and exits early with a clear error path when values are absent. Affected entities: validateRequest and parseHeaders methods, plus the header precondition branch. Likely intent/effect: This is primarily a bug-fix hardening change that prevents null-pointer failures and makes malformed request handling more deterministic and debuggable."
+  },
+  {
+    "input": {
+      "cer": [
+        {
+          "change_type": "update",
+          "entity": "method",
+          "name": "formatResponse",
+          "summary": "Replaced repeated string concatenation in loop with StringBuilder"
+        }
+      ]
+    },
+    "output": "Main change: Response formatting logic was reworked to accumulate text with StringBuilder instead of repeated string concatenation inside the loop. Affected entities: formatResponse method and its loop-local construction logic. Likely intent/effect: The change is a performance-oriented refactor that reduces temporary object creation and GC pressure, especially for larger payloads, while preserving output behavior."
+  },
+  {
+    "input": {
+      "cer": [
+        {
+          "change_type": "extract",
+          "entity": "method",
+          "name": "validateInput",
+          "summary": "Moved duplicated validation branches into shared helper"
+        },
+        {
+          "change_type": "update",
+          "entity": "method",
+          "name": "processOrder",
+          "summary": "Switched to helper-based validation call"
+        }
+      ]
+    },
+    "output": "Main change: Duplicated validation logic was consolidated into a reusable helper and existing caller paths were updated to delegate to that shared method. Affected entities: newly extracted validateInput helper and processOrder caller flow. Likely intent/effect: This is a maintainability refactor aimed at removing redundancy, improving consistency of checks, and lowering future bug risk from diverging validation branches."
+  }
+]

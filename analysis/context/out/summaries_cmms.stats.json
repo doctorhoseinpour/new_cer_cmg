@@ -1,0 +1,14 @@
+{
+  "pipeline": "cmms",
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "shots": 10,
+  "commits": 366,
+  "llm_calls": 28984,
+  "too_long": 0,
+  "errors": 0,
+  "prompt_tokens": 43934022,
+  "completion_tokens": 1237810,
+  "total_tokens": 45171832,
+  "gpu_peak_mib": 22329,
+  "gpu_peak_util": 100
+}

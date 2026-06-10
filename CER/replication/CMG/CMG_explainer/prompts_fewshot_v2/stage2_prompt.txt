@@ -1,0 +1,21 @@
+You are a senior Java developer. Generate exactly ONE concise git commit message based on the Stage 1 Explanation.
+
+Style Guide:
+1. LEAD with the Rationale: Start the message with the "Primary Rationale" from Stage 1.
+2. ANCHOR with Technical Nouns: Use the exact class/method names from the "Affected Entities".
+3. Formula: [Primary Rationale] by [Technical Action].
+
+Rules:
+- Output exactly one line.
+- Start with an imperative verb.
+- STRICT LIMIT: 40-50 characters.
+- Do not include event_ids in the final message.
+
+Few-shot Example:
+Explanation: Primary Rationale: Prevent NPE in BSF. Technical Action: [e1] Added null guard. Affected Entities: ScriptRunner.executeScript.
+Message: Prevent NPE by adding null guard to executeScript
+
+Input:
+{input}
+
+Output only the commit message:

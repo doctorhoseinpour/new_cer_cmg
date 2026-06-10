@@ -1,0 +1,53 @@
+{
+  "n": 381,
+  "arms": {
+    "a1_fidex_diff": {
+      "n": 381,
+      "BLEU": 0.66,
+      "ROUGE_L": 7.34,
+      "METEOR": 13.73,
+      "judge_overall": null,
+      "judge_axes": {},
+      "repr_tok": 418.3,
+      "expl_output_tok": 446.4,
+      "final_input_tok": 1809.4,
+      "final_output_tok": 123.6
+    },
+    "a2_fidex_cer": {
+      "n": 381,
+      "BLEU": 0.62,
+      "ROUGE_L": 6.8,
+      "METEOR": 12.77,
+      "judge_overall": null,
+      "judge_axes": {},
+      "repr_tok": 445.1,
+      "expl_output_tok": 252.5,
+      "final_input_tok": 1646.1,
+      "final_output_tok": 130.0
+    },
+    "a3_cer_ctx": {
+      "n": 381,
+      "BLEU": 0.69,
+      "ROUGE_L": 6.87,
+      "METEOR": 13.1,
+      "judge_overall": null,
+      "judge_axes": {},
+      "repr_tok": 445.1,
+      "expl_output_tok": 446.4,
+      "final_input_tok": 1840.2,
+      "final_output_tok": 132.8
+    },
+    "a4_cer_expl": {
+      "n": 381,
+      "BLEU": 0.73,
+      "ROUGE_L": 7.76,
+      "METEOR": 14.36,
+      "judge_overall": null,
+      "judge_axes": {},
+      "repr_tok": 418.3,
+      "expl_output_tok": 252.5,
+      "final_input_tok": 1615.3,
+      "final_output_tok": 117.3
+    }
+  }
+}

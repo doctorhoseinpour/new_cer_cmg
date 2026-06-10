@@ -1,0 +1,39 @@
+[
+  {
+    "input": {
+      "explanation": "Adds null checks before accessing request headers and returns early with a clear error when mandatory headers are missing.",
+      "context": {
+        "issue_titles": "NPE when headers are absent in request parser",
+        "pr_titles": "Guard request header parsing against null"
+      }
+    },
+    "output": "Add null guard for request headers"
+  },
+  {
+    "input": {
+      "explanation": "Replaces repeated string concatenation in a loop with StringBuilder to reduce temporary object creation.",
+      "context": {
+        "issue_titles": "Improve formatter performance for large inputs",
+        "pr_titles": "Optimize hot loop in response formatter"
+      },
+      "cer": [
+        {
+          "change_type": "update",
+          "entity": "method",
+          "summary": "Use StringBuilder in loop"
+        }
+      ]
+    },
+    "output": "Optimize formatter loop with StringBuilder"
+  },
+  {
+    "input": {
+      "explanation": "Extracts duplicated validation logic into a shared helper and updates callers to use the new utility method.",
+      "context": {
+        "issue_titles": "Duplicate validation code in service layer",
+        "pr_titles": "Refactor validation into reusable helper"
+      }
+    },
+    "output": "Extract shared input validation helper"
+  }
+]

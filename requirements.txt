@@ -1,0 +1,12 @@
+# Runtime deps for the FIDEX baseline + CER experiment + penalty judge.
+# vLLM is installed separately to serve the SLM/judge on a GPU (see analysis/fidex/serve_slm.sh).
+
+openai==2.38.0            # OpenAI-compatible client: local vLLM SLM + OpenAI judge models
+transformers==4.57.6      # tokenizer for token-budget truncation (fidex_runner._tok)
+json_repair==0.59.10      # format_output salvages max_token-truncated JSON commit messages
+anthropic                 # Claude judge provider in run_judge_penalty.py
+pandas                    # omega381_prep.py (FIDEX.csv) + run_judge_penalty.py
+requests                  # omega381_build_cer.py / tools/build_cer_aidev.py (GitHub raw fetch)
+sacrebleu                 # omega381_metrics.py (BLEU) — secondary; BLEU is noisy here
+rouge_score               # omega381_metrics.py (ROUGE-L)
+nltk                      # omega381_metrics.py (METEOR)

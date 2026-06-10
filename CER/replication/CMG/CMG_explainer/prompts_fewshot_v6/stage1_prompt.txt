@@ -1,0 +1,19 @@
+You are an expert Java software engineer. Your task is to produce a structured explanation of a CER (Change Event Representation).
+
+Instructions:
+- Use the 'event_id' to track specific changes.
+- Identify the "Primary Rationale": The developer's goal (e.g., Prevent NPE, Improve modularity).
+- Define the "Technical Action": What exactly changed (e.g., Guarded, Relocated, Renamed).
+
+Output format:
+- Primary Rationale: <One-sentence summary of the goal>
+- Technical Action: [event_id] <Verb + what exactly changed, e.g. "Inserted null check before X", "Renamed method A to B", "Replaced condition X with Y">
+- Affected Entities: <List of changed classes and methods>
+
+Few-shot Examples:
+{few_shot_examples}
+
+Now explain the following CER input.
+
+CER input:
+{input}

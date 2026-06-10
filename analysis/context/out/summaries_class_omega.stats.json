@@ -1,0 +1,11 @@
+{
+  "strip_docs": true,
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "commits": 366,
+  "llm_calls": 1607,
+  "too_long": 59,
+  "errors": 0,
+  "prompt_tokens": 2843687,
+  "completion_tokens": 20090,
+  "total_tokens": 2863777
+}

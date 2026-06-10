@@ -1,0 +1,176 @@
+[
+  {
+    "_meta": {
+      "commit_id": "f8f254b6ff03eb206421385069b3bf8e6e8fee79",
+      "repo": "apache/jena",
+      "ground_truth": "Throw exception on unexpected condition.",
+      "type": "fix",
+      "note": "Classic fix — adds a throw for an unexpected condition. Clean WHAT_FACTS: class=BPTreePage, element=promote, operation=throw InternalErrorException when newPtr != s.page.getId()"
+    },
+    "input": {
+      "explanation": "Primary Rationale: Throw InternalErrorException in BPTreePage.promote when an unexpected pointer mismatch is detected.\nTechnical Action: [e1] Inserted throw new InternalErrorException() inside the conditional branch where newPtr does not equal s.page.getId().\nAffected Entities: BPTreePage.promote",
+      "cer": [
+        {
+          "event_id": "e1",
+          "op": "insert",
+          "node": "throw_stmt",
+          "level": "stmt",
+          "old": "",
+          "new": "throw new InternalErrorException();",
+          "enclosing": {
+            "class": "BPTreePage",
+            "function": "promote",
+            "statement": "if_stmt"
+          },
+          "old_context": "if (newPtr != s.page.getId()) { }",
+          "new_context": "if (newPtr != s.page.getId()) { throw new InternalErrorException(); }"
+        }
+      ]
+    },
+    "output": "fix: Throw InternalErrorException in BPTreePage.promote on pointer mismatch\n\nThis commit fixes BPTreePage.promote to throw InternalErrorException when newPtr does not equal s.page.getId(). Previously the mismatch branch was an empty block, silently continuing execution with a corrupted pointer state. The explicit throw ensures the caller receives an unambiguous signal that the B+ tree page promotion has reached an impossible state, rather than propagating a corrupt pointer silently through subsequent tree operations."
+  },
+  {
+    "_meta": {
+      "commit_id": "81ff872b26ce169faaae3df54d9f71cd28cf8da5",
+      "repo": "apache/jmeter",
+      "ground_truth": "Add fudge factor for overall time comparison",
+      "type": "fix",
+      "note": "Rewrite of the existing few-shot example — same CER, but output now follows WHAT_FACTS discipline and removes the anti-pattern ending. Sentence 3 names the specific scenario (System.currentTimeMillis granularity) instead of 'more robust and accurate'."
+    },
+    "input": {
+      "explanation": "Primary Rationale: Account for System.currentTimeMillis() granularity in TestSampleResult.testSubResults to prevent spurious test failures.\nTechnical Action: [e1] Inserted a block comment explaining the nanoTime() offset and the 3ms fudge factor rationale. [e2] Replaced if-condition totalTime > overallTime with totalTime > overallTime+3. [e3] Updated the failure message literal from '> overall time:' to '> 3 + overall time:' to reflect the new threshold.\nAffected Entities: TestSampleResult.testSubResults",
+      "cer": [
+        {
+          "event_id": "e1",
+          "op": "insert",
+          "node": "comment",
+          "level": "comment",
+          "old": "",
+          "new": "/* The granularity of System.currentTimeMillis() - plus the fact that the nanoTime() offset is now calculated for each sampleResult - means that there can be some minor variation in the value returned by SampleResult#currentTimeInMillis(). Allow for this by adding a fudge factor - 3ms seems to be sufficient. */",
+          "enclosing": {
+            "class": "TestSampleResult",
+            "function": "testSubResults"
+          }
+        },
+        {
+          "event_id": "e2",
+          "op": "replace",
+          "node": "if_condition",
+          "level": "expr",
+          "old": "totalTime > overallTime",
+          "new": "totalTime > overallTime+3",
+          "enclosing": {
+            "class": "TestSampleResult",
+            "function": "testSubResults",
+            "statement": "if_stmt"
+          },
+          "old_context": "if (totalTime > overallTime) { fail(\"Total: \"+totalTime+\" > overall time: \"+ overallTime); }",
+          "new_context": "if (totalTime > overallTime+3) { fail(\"Total: \"+totalTime+\" > 3 + overall time: \"+ overallTime); }"
+        },
+        {
+          "event_id": "e3",
+          "op": "insert",
+          "node": "literal",
+          "level": "token",
+          "old": "",
+          "new": "3 +",
+          "enclosing": {
+            "class": "TestSampleResult",
+            "function": "testSubResults",
+            "statement": "expr_stmt"
+          },
+          "old_context": "fail(\"Total: \"+totalTime+\" > overall time: \"+ overallTime);",
+          "new_context": "fail(\"Total: \"+totalTime+\" > 3 + overall time: \"+ overallTime);"
+        }
+      ]
+    },
+    "output": "fix: Add 3ms fudge factor to time comparison in TestSampleResult.testSubResults\n\nThis commit fixes TestSampleResult.testSubResults to replace the strict if-condition totalTime > overallTime with totalTime > overallTime+3. The 3ms threshold accounts for the granularity of System.currentTimeMillis() combined with the per-SampleResult nanoTime() offset recalculation introduced in a prior change. Without this allowance, the assertion fails intermittently on systems where clock resolution causes SampleResult#currentTimeInMillis() to return a value slightly above the recorded overall time even for a correct implementation. The failure message is updated to include the 3ms allowance so that any future failure clearly reports the expected tolerance."
+  },
+  {
+    "_meta": {
+      "commit_id": "c7d598a7c52224ab8ab2159d2885ffc8f64c67f3",
+      "repo": "apache/flink",
+      "ground_truth": "[hotfix][tests] Rename DefaultDeclarativeSlotPoolTest.testOfferingTooManySlots into testOfferingTooManySlotsWillRejectSuperfluousSlots",
+      "type": "refactor",
+      "note": "Pure rename — no behavior change. Demonstrates the fix/refactor boundary explicitly. Sentence 3 explains WHY the rename was needed (old name did not describe the assertion outcome)."
+    },
+    "input": {
+      "explanation": "Primary Rationale: Rename test method in DefaultDeclarativeSlotPoolTest to better describe its assertion outcome.\nTechnical Action: [e1] Renamed method testOfferingTooManySlots to testOfferingTooManySlotsWillRejectSuperfluousSlots with no change to method body or assertions.\nAffected Entities: DefaultDeclarativeSlotPoolTest.testOfferingTooManySlots",
+      "cer": [
+        {
+          "event_id": "e1",
+          "op": "replace",
+          "node": "function",
+          "level": "decl",
+          "old": "testOfferingTooManySlots",
+          "new": "testOfferingTooManySlotsWillRejectSuperfluousSlots",
+          "enclosing": {
+            "class": "DefaultDeclarativeSlotPoolTest"
+          },
+          "old_context": "public void testOfferingTooManySlots() {",
+          "new_context": "public void testOfferingTooManySlotsWillRejectSuperfluousSlots() {"
+        }
+      ]
+    },
+    "output": "refactor: Rename testOfferingTooManySlots to testOfferingTooManySlotsWillRejectSuperfluousSlots\n\nThis commit renames DefaultDeclarativeSlotPoolTest.testOfferingTooManySlots to testOfferingTooManySlotsWillRejectSuperfluousSlots with no change to the method body or its assertions. The previous name described the input condition only, leaving the expected outcome implicit for readers unfamiliar with the slot pool contract. The new name makes the assertion outcome — that superfluous offered slots are actively rejected — self-evident from the test identifier alone, which aids triage when this test appears in a CI failure report."
+  },
+  {
+    "_meta": {
+      "commit_id": "aaaacec287f971b34657b48e43295a4f9a928c1d",
+      "repo": "apache/tomcat",
+      "ground_truth": "Fix import order",
+      "type": "chore",
+      "note": "Import-only change — no logic, no behavior. Demonstrates chore type and short body. Prevents the model from over-inflating trivial changes into long why-sentences."
+    },
+    "input": {
+      "explanation": "Primary Rationale: Correct import statement ordering in AjpAprProtocol and AjpProtocol to conform to project conventions.\nTechnical Action: [e1] Inserted import org.apache.tomcat.util.net.AprEndpoint.Handler in AjpAprProtocol. [e2] Inserted import org.apache.tomcat.util.net.AprEndpoint.Handler in AjpProtocol. [e3] Deleted import org.apache.tomcat.util.net.AbstractEndpoint.Handler.SocketState from AjpProtocol. [e4] Deleted import org.apache.tomcat.util.net.JIoEndpoint.Handler from AjpProtocol.\nAffected Entities: AjpAprProtocol, AjpProtocol",
+      "cer": [
+        {
+          "event_id": "e1",
+          "op": "insert",
+          "node": "import",
+          "level": "decl",
+          "old": "",
+          "new": "import org.apache.tomcat.util.net.AprEndpoint.Handler;",
+          "enclosing": {
+            "class": "AjpAprProtocol"
+          }
+        },
+        {
+          "event_id": "e2",
+          "op": "insert",
+          "node": "import",
+          "level": "decl",
+          "old": "",
+          "new": "import org.apache.tomcat.util.net.AprEndpoint.Handler;",
+          "enclosing": {
+            "class": "AjpProtocol"
+          }
+        },
+        {
+          "event_id": "e3",
+          "op": "delete",
+          "node": "import",
+          "level": "decl",
+          "old": "import org.apache.tomcat.util.net.AbstractEndpoint.Handler.SocketState;",
+          "new": "",
+          "enclosing": {
+            "class": "AjpProtocol"
+          }
+        },
+        {
+          "event_id": "e4",
+          "op": "delete",
+          "node": "import",
+          "level": "decl",
+          "old": "import org.apache.tomcat.util.net.JIoEndpoint.Handler;",
+          "new": "",
+          "enclosing": {
+            "class": "AjpProtocol"
+          }
+        }
+      ]
+    },
+    "output": "chore: Fix import order in AjpAprProtocol and AjpProtocol\n\nThis commit corrects the import declarations in AjpAprProtocol and AjpProtocol by inserting the required org.apache.tomcat.util.net.AprEndpoint.Handler import in both classes and removing the now-redundant AbstractEndpoint.Handler.SocketState and JIoEndpoint.Handler imports from AjpProtocol. No logic or runtime behavior is affected. The change brings both classes into conformance with the project import ordering convention."
+  }
+]
